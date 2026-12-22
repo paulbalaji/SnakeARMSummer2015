@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ARM Snake · Group 22</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Play a browser take on a 2015 Raspberry Pi project and step through the ARM instructions behind each movement.">
+  <link rel="canonical" href="https://arm-snake.pbio.xyz/">
+  <meta property="og:title" content="ARM Snake">
+  <meta property="og:description" content="Play on a 32 × 24 grid and trace the ARM instructions that move the snake.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://arm-snake.pbio.xyz/">
+  <meta property="og:image" content="https://arm-snake.pbio.xyz/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/main.mjs"></script>
+</head>
+<body>
+  <header>
+    <a href="https://code.pbio.xyz/">← Code</a>
+    <nav aria-label="Project">
+      <a href="#trace">ARM walkthrough ↓</a>
+      <a href="https://github.com/paulbalaji/SnakeARMSummer2015">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="console" aria-labelledby="title">
+      <div class="brand">
+        <div class="stamp">Group 22 <span>/</span> Summer 2015</div>
+        <h1 id="title">ARM <em>Snake</em></h1>
+      </div>
+      <div class="monitor">
+        <div class="display">
+          <div class="hud">
+            <span>Score <b id="score">000</b></span>
+            <span>Best <b id="best">000</b></span>
+            <span role="status" id="status">Ready</span>
+          </div>
+          <div class="screen">
+            <canvas width="1024" height="768" tabindex="0" aria-label="Snake game. Press space to start or pause. Steer with arrow keys, WASD or swipes."></canvas>
+            <div id="notice" hidden></div>
+          </div>
+        </div>
+      </div>
+      <div class="deck">
+        <div class="settings">
+          <label for="speed" class="stamp">Speed</label>
+          <select id="speed">
+            <option value="225">Slow</option>
+            <option value="145" selected>Normal</option>
+            <option value="95">Fast</option>
+          </select>
+        </div>
+        <div class="controls">
+          <div class="pad" role="group" aria-label="Steer">
+            <button data-turn="Up" aria-label="Turn up">▲</button>
+            <button data-turn="Left" aria-label="Turn left">◀</button>
+            <button data-turn="Right" aria-label="Turn right">▶</button>
+            <button data-turn="Down" aria-label="Turn down">▼</button>
+          </div>
+          <div class="actions">
+            <button id="power">Start</button>
+            <button id="palette"><i aria-hidden="true"></i>Colour</button>
+          </div>
+        </div>
+        <div class="guide">
+          <p>Collect the fruit. Avoid the edges and your tail.</p>
+          <p>Steer with arrows, WASD or a swipe. Space starts or pauses the game.</p>
+        </div>
+        <div class="grille" aria-hidden="true"></div>
+      </div>
+    </section>
+    <section id="trace">
+      <div class="stamp">Inside the loop <span>/</span> ARM assembly</div>
+      <h2>One pixel in eight instructions</h2>
+      <p>Choose a direction and step through the movement routine from <a href="https://github.com/paulbalaji/SnakeARMSummer2015/blob/a8b1571775346320a26f08122095399568e1370b/programs/main.s#L376-L403">main.s ↗</a>. The game above runs the same eight operations 32 times to cross one square.</p>
+      <div class="debug">
+        <div class="program">
+          <div class="program-top">directionTests$ <span id="progress">0 / 8</span></div>
+          <ol id="code"></ol>
+        </div>
+        <div class="inspect">
+          <fieldset>
+            <legend>Direction</legend>
+            <div class="choices">
+              <label><input type="radio" name="heading" value="Up"><span>Up</span></label>
+              <label><input type="radio" name="heading" value="Right" checked><span>Right</span></label>
+              <label><input type="radio" name="heading" value="Down"><span>Down</span></label>
+              <label><input type="radio" name="heading" value="Left"><span>Left</span></label>
+            </div>
+          </fieldset>
+          <dl>
+            <div><dt>r0 · Y</dt><dd id="r0"></dd></div>
+            <div><dt>r1 · X</dt><dd id="r1"></dd></div>
+            <div><dt>r3 · Mask</dt><dd id="r3"></dd></div>
+            <div><dt>Z · Zero</dt><dd id="z"></dd></div>
+          </dl>
+          <p id="explain" aria-live="polite"></p>
+          <div class="trace-controls">
+            <button id="step">Step →</button>
+            <button id="reset">Reset</button>
+          </div>
+        </div>
+      </div>
+      <p class="fine">The trace starts at the centre of the screen. It models three registers and the zero flag for this routine only. The game runs in JavaScript and doesn’t boot the Pi kernel.</p>
+    </section>
+    <section id="history">
+      <div class="stamp">Project notes <span>/</span> June 2015</div>
+      <h2>From C to a six-button controller</h2>
+      <p>Jan Matas, Andrea Janoscikova, Yifan Wu and Paul Balaji built a two-pass assembler and an emulator for a subset of ARM. The team then extended the assembler to write a game for a Raspberry Pi with a breadboard controller and an LCD monitor.</p>
+      <p>Redrawing the entire screen was too slow. Instead, one square drew the head while another followed the same path to erase the tail. Each of the 768 grid cells stored a word with bits for direction, food and the snake itself.</p>
+      <div class="sources">
+        <a href="https://github.com/paulbalaji/SnakeARMSummer2015/tree/master/src/assemble">Assembler ↗</a>
+        <a href="https://github.com/paulbalaji/SnakeARMSummer2015/tree/master/src/emulate">Emulator ↗</a>
+        <a href="https://github.com/paulbalaji/SnakeARMSummer2015/blob/master/doc/Report.tex">Group report ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer><a href="https://code.pbio.xyz/">← More projects</a><a href="#title">Back to game ↑</a></footer>
+</body>
+</html>
