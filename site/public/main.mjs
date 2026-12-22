@@ -15,6 +15,8 @@ let palette = 0;
 let game = freshGame();
 let high = 0;
 let timer;
+const speeds = document.querySelectorAll('#speed button');
+let delay = Number(document.querySelector('#speed [aria-pressed=true]').value);
 try { high = Number(localStorage.getItem('arm-snake-score')) || 0; } catch {}
 
 function paint() {
@@ -87,7 +89,7 @@ function schedule() {
     if (game.score !== score || game.state !== 'playing') render();
     else paint();
     schedule();
-  }, Number($('speed').value));
+  }, delay);
 }
 
 function toggle() {
@@ -103,7 +105,14 @@ function steer(name) {
 }
 
 $('power').addEventListener('click', toggle);
-$('speed').addEventListener('change', schedule);
+for (const choice of speeds) {
+  choice.addEventListener('click', () => {
+    if (delay === Number(choice.value)) return;
+    for (const button of speeds) button.setAttribute('aria-pressed', button === choice);
+    delay = Number(choice.value);
+    schedule();
+  });
+}
 $('palette').addEventListener('click', () => {
   palette = (palette + 1) % palettes.length;
   render();
@@ -114,7 +123,7 @@ for (const button of arrows) button.addEventListener('click', () => steer(button
 const keys = { ArrowUp: 'Up', ArrowLeft: 'Left', ArrowDown: 'Down', ArrowRight: 'Right',
   w: 'Up', a: 'Left', s: 'Down', d: 'Right' };
 document.addEventListener('keydown', event => {
-  if (event.ctrlKey || event.metaKey || event.altKey || event.target.closest('input,select,#trace')) return;
+  if (event.ctrlKey || event.metaKey || event.altKey || event.target.closest('input,#trace')) return;
   const direction = keys[event.key] ?? keys[event.key.toLowerCase()];
   if (!direction && event.key !== ' ') return;
   if (event.key === ' ' && event.target.closest('button')) return;

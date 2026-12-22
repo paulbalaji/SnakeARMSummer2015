@@ -45,12 +45,12 @@
       </div>
       <div class="deck">
         <div class="settings">
-          <label for="speed" class="stamp">Speed</label>
-          <select id="speed">
-            <option value="225">Slow</option>
-            <option value="145" selected>Normal</option>
-            <option value="95">Fast</option>
-          </select>
+          <span class="stamp" id="speed-label">Speed</span>
+          <div id="speed" role="group" aria-labelledby="speed-label">
+            <button value="225" aria-pressed="false">Slow</button>
+            <button value="145" aria-pressed="true">Normal</button>
+            <button value="95" aria-pressed="false">Fast</button>
+          </div>
         </div>
         <div class="controls">
           <div class="pad" role="group" aria-label="Steer">
