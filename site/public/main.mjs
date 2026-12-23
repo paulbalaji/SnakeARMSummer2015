@@ -133,7 +133,8 @@ document.addEventListener('keydown', event => {
   const direction = keys[event.key] ?? keys[event.key.toLowerCase()];
   if (!direction && event.key !== ' ') return;
   if (event.key === ' ' && event.target.closest('button')) return;
-  if (board.getBoundingClientRect().bottom < 50) return;
+  const { top, bottom } = board.getBoundingClientRect();
+  if (bottom < 50 || top > innerHeight - 50) return;
   event.preventDefault();
   if (event.repeat) return;
   if (direction) steer(direction);
@@ -155,6 +156,9 @@ board.addEventListener('pointermove', event => {
 });
 board.addEventListener('lostpointercapture', () => { start = null; });
 function autopause() { if (game.state === 'playing') toggle(); }
+document.addEventListener('focusin', event => {
+  if (!event.target.closest('.console')) autopause();
+});
 window.addEventListener('blur', autopause);
 document.addEventListener('visibilitychange', () => { if (document.hidden) autopause(); });
 new IntersectionObserver(([entry]) => {
@@ -212,3 +216,21 @@ $('step').addEventListener('click', advance);
 $('reset').addEventListener('click', resetTrace);
 for (const radio of document.querySelectorAll('[name=heading]')) radio.addEventListener('change', resetTrace);
 resetTrace();
+
+// Play once on a visible tab. The unfragmented icon is the static fallback.
+window.addEventListener("load", () => {
+  const icon = document.querySelector('link[rel="icon"]');
+  const base = icon.href;
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const frames = "abcdcba";
+  let next = 0;
+  function advance() {
+    if (document.hidden || motion.matches || next === frames.length) {
+      icon.href = base;
+      return;
+    }
+    icon.href = base + "#" + frames[next++];
+    setTimeout(advance, 180);
+  }
+  if (!document.hidden && !motion.matches) advance();
+}, { once: true });

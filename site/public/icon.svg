@@ -1,6 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #a:target ~ .head { transform: translateX(-4px); }
+      #b:target ~ .head { transform: translateX(-8px); }
+      #c:target ~ .head { transform: translateX(-8px) translateY(4px); }
+      #d:target ~ .head { transform: translateX(-8px) translateY(8px); }
+      #b:target ~ .turn, #c:target ~ .turn, #d:target ~ .turn { stroke: #ceff58; }
+    }
+  </style>
   <rect width="40" height="40" fill="#18211e" rx="8"/>
-  <path fill="none" stroke="#ceff58" stroke-width="6" d="M6 31h12V19h11v-9h-9"/>
-  <rect x="11" y="5" width="11" height="10" rx="2" fill="#ceff58"/>
-  <path d="M13 7h3v3h-3z" fill="#18211e"/>
+  <path fill="none" stroke="#ceff58" stroke-width="6" d="M6 31h12V19h11v-9H16"/>
+  <g id="a"/><g id="b"/><g id="c"/><g id="d"/>
+  <path class="turn" d="M16 10H8" stroke-width="6"/>
+  <g class="head">
+    <rect x="11" y="5" width="11" height="10" rx="2" fill="#ceff58"/>
+    <path d="M13 7h3v3h-3z" fill="#18211e"/>
+  </g>
 </svg>
