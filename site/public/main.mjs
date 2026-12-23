@@ -20,6 +20,12 @@ let delay = Number(document.querySelector('#speed [aria-pressed=true]').value);
 try { high = Number(localStorage.getItem('arm-snake-score')) || 0; } catch {}
 
 function paint() {
+  if ($('mask').textContent !== String(game.direction)) {
+    $('mask').textContent = game.direction;
+    for (const button of arrows) {
+      button.classList.toggle('heading', directions[button.dataset.turn] === game.direction);
+    }
+  }
   const [background, wall, snake, fruit] = palettes[palette];
   const rect = (x, y, w, h, colour) => {
     ctx.fillStyle = colour;
